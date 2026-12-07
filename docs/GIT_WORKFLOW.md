@@ -55,7 +55,7 @@ git switch -c feature/<name>          # new branch for this task
    - Go through the review checklists in `docs/lectures/` and the affected acceptance checks in SPEC.md.
    - Ask the author to explain one or two lines without the agent.
    - Request changes or approve. Real findings go into REVIEW_LOG.md.
-6. **The reviewer merges** with a squash merge. Keep the branch: don't delete it on GitHub or locally.
+6. **The reviewer merges** the pull request on GitHub with "Merge pull request". Keep the branch: don't delete it on GitHub or locally.
 7. Both partners:
    ```
    git switch main
