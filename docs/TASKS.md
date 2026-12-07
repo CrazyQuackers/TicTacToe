@@ -43,12 +43,48 @@ The split follows the app's structure in CLAUDE.md, so the two of you rarely tou
 - **REVIEW_LOG:** each of you aims for **at least 2** entries from your own tasks or reviews. That makes 4 or more total, and the brief requires 3.
 - **CLAUDE.md:** each REVIEW_LOG entry adds a rule under "Rules from review", in the same PR.
 
-## Contract (fill in at task 0.3)
+## Contract (agreed at task 0.3 by A and B)
+A implements this in the `game` package. B codes the UI against it. Change it only after both partners agree.
+
+```kotlin
+// package game — pure Kotlin, no Android or Compose imports
+// Files: Player.kt, GameResult.kt, GameRules.kt (top-level functions, no `object`)
+
+// Player.kt
+enum class Player { X, O }
+
+// Board: List<Player?> of size 9. null = empty cell.
+// Index 0..8, index = row * 3 + col, row by row from the top:
+//   0 1 2
+//   3 4 5
+//   6 7 8
+// Row/column for content descriptions (1-based): row = index / 3 + 1, col = index % 3 + 1
+
+// GameResult.kt
+sealed interface GameResult {
+    data class InProgress(val next: Player) : GameResult  // whose turn it is
+    data class Win(val winner: Player) : GameResult       // "X wins" / "O wins"
+    data object Draw : GameResult
+}
+
+// GameRules.kt
+fun emptyBoard(): List<Player?>              // 9 nulls; used for a new game and Play again
+fun resultOf(board: List<Player?>): GameResult
+fun play(board: List<Player?>, index: Int): List<Player?>
 ```
-// e.g.
-// enum class Player { X, O }
-// board: List<Player?> of size 9, index = row * 3 + col   (or a 9-char String)
-// sealed interface GameResult { InProgress(next: Player), Win(winner: Player), Draw }
-// fun play(board, index): new board, or the same board if the move is illegal
-// fun resultOf(board): GameResult
-```
+
+Rules of the contract:
+- **Whose turn is computed from the board, not stored.** X moves first, so equal counts of X and O → X's turn, otherwise O's. `resultOf` returns it as `InProgress(next)`. The only game state is the board.
+- **`play` takes no player.** It works out whose turn it is from the board.
+- **An illegal move returns the same board unchanged:** a filled cell, a game that is already over, or an index outside 0..8. No exceptions, no null.
+- **No extras** beyond SPEC.md (e.g. no winning-line highlight, no scores).
+
+What B's UI components receive:
+| Component | Values | Events |
+|-----------|--------|--------|
+| Cell | `player: Player?`, `index: Int` | `onClick: () -> Unit` |
+| Board | `board: List<Player?>` | `onCellClick: (Int) -> Unit` |
+| Turn text | `player: Player` | – |
+| Result + Play again | `result: GameResult` (or the winner) | `onPlayAgain: () -> Unit` |
+
+The UI turns `Player` into text with string resources ("X"/"O" in English and Hebrew); the `game` package has no strings.

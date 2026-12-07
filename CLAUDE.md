@@ -2,7 +2,7 @@
 
 An Android app where two players play Tic Tac Toe on one device. It's assignment A1 of the course and is done by a pair.
 - **What to build:** SPEC.md. Read it before you write code.
-- **Who does what:** docs/TASKS.md.
+- **Who does what, and the A/B contract (model types and function signatures):** docs/TASKS.md. Code against the contract exactly; if it needs to change, stop and ask.
 - **How we use git:** docs/GIT_WORKFLOW.md.
 
 ## Context
@@ -52,7 +52,7 @@ An Android app where two players play Tic Tac Toe on one device. It's assignment
 
 ## State rules (lectures 3–4)
 - Before writing any state, say how long it must live.
-- The board and whose turn it is must survive rotation and process death, so keep them in `rememberSaveable`.
+- The board and whose turn it is must survive rotation and process death. Keep only the board (`List<Player?>`) in `rememberSaveable`; whose turn it is is computed from the board (see the Contract in docs/TASKS.md), never stored separately.
 - `rememberSaveable` holds Bundle types only: primitives, String, enums and lists of these. Never save a custom class unless it has a Saver the developer approved.
 - Derive the result from the board each time. Don't store it separately.
 - No `mutableStateOf` without `remember`.
