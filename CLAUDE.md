@@ -66,7 +66,7 @@ An Android app where two players play Tic Tac Toe on one device. It's assignment
   4. Propose a commit message.
 - One approval covers one commit or push. Ask again next time.
 - Never force push, `reset --hard`, rebase or delete a branch without asking. Never merge a pull request: the other partner reviews and merges.
-- Never commit `local.properties`, `google-services.json`, keystores, `build/` or `.idea/` workspace files.
+- Never commit `local.properties`, `google-services.json`, keystores, `build/` or the whole `.idea/` folder.
 - Commit messages: a short subject in the imperative ("Add diagonal win check"), plus a body if it isn't obvious.
 - Pull request descriptions cover:
   - what changed and which SPEC items it covers

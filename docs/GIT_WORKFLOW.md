@@ -28,7 +28,7 @@ The branches for each task are listed in docs/TASKS.md.
    ```
    git switch -c chore/project-setup
    ```
-   Before committing, check that `.gitignore` covers `local.properties`, `build/`, `.gradle/` and `.idea/` workspace files.
+   Before committing, check that `.gitignore` covers `local.properties`, `build/`, `.gradle/` and the whole `.idea/` folder.
 4. If your GitHub plan allows it (GitHub Pro is free with the Student Pack), protect `main`: require a pull request and one approval before merging.
 5. The other partner clones the repo, opens it in Android Studio, and runs `./gradlew assembleDebug` to check it builds.
 
