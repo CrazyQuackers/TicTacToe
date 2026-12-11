@@ -87,6 +87,7 @@ Ask. Don't guess.
 <!-- Every REVIEW_LOG entry adds one line here. Append; don't rewrite rules above. -->
 - Create a feature branch from local main with `git switch -c <name>` (no origin/...), and check `git status -sb` shows no upstream before the first push. (REVIEW_LOG 1)
 - No dynamic colour: colours come only from our schemes in ui/theme/Color.kt. (REVIEW_LOG 2)
+- In previews of clickable components, add `Modifier.focusProperties { canFocus = false }` so the first cell does not show a focus tint. Never in the component itself. (REVIEW_LOG 3)
 
 ---
 

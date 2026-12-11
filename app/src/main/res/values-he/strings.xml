@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">TicTacToe</string>
+
+    <string name="player_x">X</string>
+    <string name="player_o">O</string>
+    <string name="turn">התור של %1$s</string>
+    <string name="result_win">%1$s ניצחו</string>
+    <string name="result_draw">תיקו</string>
+    <string name="play_again">שחקו שוב</string>
+
+    <!-- Read by TalkBack only, never shown on screen -->
+    <string name="cell_description">שורה %1$d, עמודה %2$d, %3$s</string>
+    <string name="cell_empty">ריק</string>
+</resources>
