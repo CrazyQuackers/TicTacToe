@@ -85,6 +85,8 @@ Ask. Don't guess.
 
 ## Rules from review
 <!-- Every REVIEW_LOG entry adds one line here. Append; don't rewrite rules above. -->
+- Create a feature branch from local main with `git switch -c <name>` (no origin/...), and check `git status -sb` shows no upstream before the first push. (REVIEW_LOG 1)
+- No dynamic colour: colours come only from our schemes in ui/theme/Color.kt. (REVIEW_LOG 2)
 
 ---
 
