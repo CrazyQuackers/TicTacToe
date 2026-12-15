@@ -1,4 +1,7 @@
 <resources>
+    <!-- Hebrew. This file is identical to values-iw/strings.xml: "iw" is the old code for Hebrew
+         (ISO changed it to "he", but Android and Java kept "iw"). Some devices, like the Android 17
+         preview emulator, only match values-iw, so we keep both. Edit both files together. -->
     <string name="app_name">TicTacToe</string>
 
     <string name="player_x">X</string>

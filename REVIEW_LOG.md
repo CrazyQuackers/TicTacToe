@@ -51,3 +51,17 @@ Why wrong: Each command opened another copy of the screen instead of reusing the
 Found by: During the SPEC 8 test (Home → kill app → reopen from Recents), the board appeared empty. We checked dumpsys activity activities and found 4 Activity instances in the same task.
 Fix: We force-stopped the app, opened it once from the launcher, and repeated the test. This time the board was restored correctly.
 Rule: When testing the app, open it the same way a real user would — through the launcher, Recents, or Android Studio Run. Don't repeatedly use adb shell am start to open the same Activity. Before testing state restoration, make sure there is only one active copy of the screen.
+
+## 5 · Hebrew strings ignored on the emulator (O.K.)
+Generated: Hebrew strings only in res/values-he/strings.xml
+Why wrong: SPEC 6 and the UI rules need every string in English and Hebrew. On the emulator (Android 17 preview) the layout went right-to-left but all the text stayed English, because the Hebrew strings were not picked up. "iw" is the old code for Hebrew; Android and Java kept it after ISO changed it to "he", and the platform and Google libraries still use values-iw.
+Found by: SPEC acceptance check (Hebrew, dark mode, 200% font) on the emulator. The Hebrew previews in Android Studio looked fine, so previews alone did not show it.
+Fix: added res/values-iw/strings.xml with the same strings and kept values-he; a comment in both files says to edit them together. A test with a throwaway French folder worked, and a values-iw copy made Hebrew work, so the problem was the folder name and not the app code.
+Rule: Keep the Hebrew strings in both values-he and values-iw (same content), and check Hebrew on the emulator, not only in previews.
+
+## 6 · Marks cut off in small cells at 200% font (O.K.)
+Generated: Cell.kt: Text with style = MaterialTheme.typography.displayLarge and autoSize = TextAutoSize.StepBased()
+Why wrong: displayLarge has a fixed line height (64sp, about 128sp at 200% font). Auto-size shrinks the letter but not the line box, so in a cell about 88 dp tall the line box was taller than the cell and only a sliver of the X or O was visible. This breaks SPEC 9 and the UI rule that text has no fixed height.
+Found by: configuration matrix on a small phone in landscape at 200% font (lecture 4 UI checklist); the default phone and the tablet did not show it.
+Fix: style = displayLarge.copy(lineHeight = TextUnit.Unspecified) in Cell.kt, then checked the same screen again on the emulator.
+Rule: Text inside a size-constrained box (a cell, a button, a chip) must not keep a fixed line height from the theme; set lineHeight = TextUnit.Unspecified. Check 200% font on a small phone in landscape before calling a component done.

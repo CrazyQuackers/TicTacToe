@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import com.example.tictactoe.R
 import com.example.tictactoe.game.Player
 import com.example.tictactoe.ui.preview.ThemePreviews
@@ -58,7 +59,8 @@ fun Cell(
             if (player != null) {
                 Text(
                     text = playerLabel(player),
-                    style = MaterialTheme.typography.displayLarge,
+                    // No fixed line height: displayLarge's 64sp line box would stay big while the mark shrinks.
+                    style = MaterialTheme.typography.displayLarge.copy(lineHeight = TextUnit.Unspecified),
                     fontWeight = FontWeight.Bold,
                     color = playerColor(player),
                     // The mark grows or shrinks to fill the cell, so it never clips at 200% font.
