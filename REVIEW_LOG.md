@@ -45,9 +45,9 @@ Found by: looking at the Cell previews in Android Studio, including interactive 
 Fix: Modifier.focusProperties { canFocus = false } on the cells in the previews only; the real Cell keeps its focus indication
 Rule: In previews of clickable components, add `Modifier.focusProperties { canFocus = false }` so the first cell does not show a focus tint. Never in the component itself.
 
-## 4 · Test launches stacked copies of the screen (S.M)
+## 4 · Test launches stacked copies of the screen (S.M.)
 Generated: While testing the app, Claude opened the MainActivity multiple times using adb shell am start.
-Why  wrong: Each command opened another copy of the screen instead of reusing the existing one. We ended up with 4 MainActivity instances stacked on top of each other. When pressing Back or reopening the app, an older empty screen sometimes appeared, making it look like the game had lost its saved state. The actual rememberSaveable implementation was working correctly.
+Why wrong: Each command opened another copy of the screen instead of reusing the existing one. We ended up with 4 MainActivity instances stacked on top of each other. When pressing Back or reopening the app, an older empty screen sometimes appeared, making it look like the game had lost its saved state. The actual rememberSaveable implementation was working correctly.
 Found by: During the SPEC 8 test (Home → kill app → reopen from Recents), the board appeared empty. We checked dumpsys activity activities and found 4 Activity instances in the same task.
 Fix: We force-stopped the app, opened it once from the launcher, and repeated the test. This time the board was restored correctly.
 Rule: When testing the app, open it the same way a real user would — through the launcher, Recents, or Android Studio Run. Don't repeatedly use adb shell am start to open the same Activity. Before testing state restoration, make sure there is only one active copy of the screen.

@@ -2,6 +2,7 @@ package com.example.tictactoe.ui
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,8 +17,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.example.tictactoe.game.GameResult
 import com.example.tictactoe.game.Player
 import com.example.tictactoe.game.emptyBoard
@@ -95,16 +98,38 @@ fun GameContent(
 }
 
 // "X's turn" while the game runs; the result and Play again once it is over.
+// The slot is always as big as the biggest thing that can appear in it, so the board never moves.
 @Composable
 private fun GameStatus(
     result: GameResult,
     onPlayAgain: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    when (result) {
-        is GameResult.InProgress -> TurnText(player = result.next, modifier = modifier)
-        is GameResult.Win -> ResultPanel(winner = result.winner, onPlayAgain = onPlayAgain, modifier = modifier)
-        GameResult.Draw -> ResultPanel(winner = null, onPlayAgain = onPlayAgain, modifier = modifier)
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        StatusSizer()
+        when (result) {
+            is GameResult.InProgress -> TurnText(player = result.next)
+            is GameResult.Win -> ResultPanel(winner = result.winner, onPlayAgain = onPlayAgain)
+            GameResult.Draw -> ResultPanel(winner = null, onPlayAgain = onPlayAgain)
+        }
+    }
+}
+
+// Invisible copies of everything the status can show. They are only here to be measured:
+// not drawn, not read by TalkBack, not focusable, and the buttons do nothing.
+@Composable
+private fun StatusSizer() {
+    Box(
+        modifier = Modifier
+            .alpha(0f)
+            .clearAndSetSemantics { }
+            .focusProperties { canFocus = false },
+    ) {
+        for (player in Player.entries) {
+            TurnText(player = player)
+            ResultPanel(winner = player, onPlayAgain = {})
+        }
+        ResultPanel(winner = null, onPlayAgain = {})
     }
 }
 
