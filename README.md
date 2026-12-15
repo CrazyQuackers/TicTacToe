@@ -1,13 +1,12 @@
 # Tic Tac Toe
 
-An Android app where two people play Tic Tac Toe on one phone, passing it back and forth. Assignment A1 of the course *Agentic Android Development*.
+An Android app where two people play tic-tac-toe on one phone, passing it back and forth. Assignment A1 of the course *Agentic Android Development*.
 
 ## Demo video
 
-[Screen recording (1–3 minutes)](https://drive.google.com/file/d/1EZiArGThku6HO1KhiKvvMIQb56bX5aaC/view?usp=sharing)
+[Screen recording (1–3 minutes)](https://drive.google.com/file/d/1mBh2XlyNzxn41qyJ395qakoJjPL94kx7/view?usp=sharing)
 
-It shows gameplay, Play again, rotation mid-game, dark mode, Hebrew, and 200% font size.
-Please note that the recording was done in the Android Studio emulator and thus the performance is relatively slow.
+It shows win and draw results, rotation mid-game, dark mode, Hebrew, and 200% font size.
 
 ## How to play
 - X always moves first, then the turn alternates.
@@ -37,7 +36,7 @@ Then open **TicTacToe** from the launcher.
 ## Project layout
 - `app/src/main/java/com/example/tictactoe/game/` – the game rules: pure Kotlin, no Android imports.
 - `app/src/main/java/com/example/tictactoe/ui/` – the game screen, which owns the state, and the small stateless components in `ui/components/`.
-- `app/src/main/java/com/example/tictactoe/ui/theme/` – colours, typography and spacing.
+- `app/src/main/java/com/example/tictactoe/ui/theme/` – colors, typography and spacing.
 - `app/src/test/` – unit tests for the game rules.
 
 ## Project documents
