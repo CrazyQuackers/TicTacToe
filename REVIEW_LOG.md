@@ -23,3 +23,17 @@ Rule: the line added to CLAUDE.md
 ---
 
 <!-- Entries go below this line, numbered in order. -->
+
+## 1 · New branch tracked main (O.K.)
+Generated: git checkout -b feature/theme origin/main, so feature/theme tracked origin/main
+Why wrong: a plain `git push` could go to main; CLAUDE.md Git rules: never push to main
+Found by: git status -sb after creating the branch showed "feature/theme...origin/main"
+Fix: git branch --unset-upstream; first push with git push -u origin feature/theme
+Rule: Create a feature branch from local main with `git switch -c <name>` (no origin/...), and check `git status -sb` shows no upstream before the first push.
+
+## 2 · Dynamic colour hid our theme (O.K.)
+Generated: Theme.kt: dynamicColor = true with an SDK_INT >= S branch
+Why wrong: minSdk is 31, so the branch is always true; our colour schemes were dead code and X/O would get wallpaper colours
+Found by: lecture 4 theme checklist - turn dynamic colour off for a branded app
+Fix: removed dynamicColor and the branch; the theme picks LightColorScheme or DarkColorScheme only
+Rule: No dynamic colour: colours come only from our schemes in ui/theme/Color.kt.
