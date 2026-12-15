@@ -23,3 +23,24 @@ Rule: the line added to CLAUDE.md
 ---
 
 <!-- Entries go below this line, numbered in order. -->
+
+## 1 · New branch tracked main (O.K.)
+Generated: git checkout -b feature/theme origin/main, so feature/theme tracked origin/main
+Why wrong: a plain `git push` could go to main; CLAUDE.md Git rules: never push to main
+Found by: git status -sb after creating the branch showed "feature/theme...origin/main"
+Fix: git branch --unset-upstream; first push with git push -u origin feature/theme
+Rule: Create a feature branch from local main with `git switch -c <name>` (no origin/...), and check `git status -sb` shows no upstream before the first push.
+
+## 2 · Dynamic colour hid our theme (O.K.)
+Generated: Theme.kt: dynamicColor = true with an SDK_INT >= S branch
+Why wrong: minSdk is 31, so the branch is always true; our colour schemes were dead code and X/O would get wallpaper colours
+Found by: lecture 4 theme checklist - turn dynamic colour off for a branded app
+Fix: removed dynamicColor and the branch; the theme picks LightColorScheme or DarkColorScheme only
+Rule: No dynamic colour: colours come only from our schemes in ui/theme/Color.kt.
+
+## 3 · Preview showed a focus tint on the first cell (O.K.)
+Generated: CellPreview with three clickable cells and nothing to stop focus
+Why wrong: the preview gave the first cell keyboard focus, so it looked darker than the others and the preview seemed to show a colour bug (lecture 4: do not trust a preview, and every component needs a clean @ThemePreviews)
+Found by: looking at the Cell previews in Android Studio, including interactive mode
+Fix: Modifier.focusProperties { canFocus = false } on the cells in the previews only; the real Cell keeps its focus indication
+Rule: In previews of clickable components, add `Modifier.focusProperties { canFocus = false }` so the first cell does not show a focus tint. Never in the component itself.
