@@ -1,20 +1,14 @@
 package com.example.tictactoe.game
 
-// The 8 lines that win: 3 rows, 3 columns, 2 diagonals (board indexes 0..8, row by row).
-private val winningLines = listOf(
-    listOf(0, 1, 2), listOf(3, 4, 5), listOf(6, 7, 8),
-    listOf(0, 3, 6), listOf(1, 4, 7), listOf(2, 5, 8),
-    listOf(0, 4, 8), listOf(2, 4, 6),
-)
+// The board is a square grid with GRID_SIZE rows and GRID_SIZE columns, stored row by row.
+private const val GRID_SIZE = 3
 
-fun emptyBoard(): List<Player?> = List(9) { null }
+fun emptyBoard(): List<Player?> = List(GRID_SIZE * GRID_SIZE) { null }
 
 fun resultOf(board: List<Player?>): GameResult {
-    for (line in winningLines) {
-        val first = board[line[0]]
-        if (first != null && board[line[1]] == first && board[line[2]] == first) {
-            return GameResult.Win(first)
-        }
+    val winner = winnerOf(board)
+    if (winner != null) {
+        return GameResult.Win(winner)
     }
     if (board.all { it != null }) {
         return GameResult.Draw
@@ -37,4 +31,25 @@ fun play(board: List<Player?>, index: Int): List<Player?> {
     val newBoard = board.toMutableList()
     newBoard[index] = result.next
     return newBoard
+}
+
+// The list index of the cell in this row and column (both start at 0).
+private fun cellIndex(row: Int, column: Int): Int = row * GRID_SIZE + column
+
+// The player who owns every one of these cells, or null if nobody does.
+private fun lineOwner(board: List<Player?>, cells: List<Int>): Player? {
+    val first = board[cells.first()]
+    return if (first != null && cells.all { board[it] == first }) first else null
+}
+
+// Checks every row, every column and both diagonals.
+private fun winnerOf(board: List<Player?>): Player? {
+    val positions = 0 until GRID_SIZE
+    val rows = positions.map { row -> positions.map { column -> cellIndex(row, column) } }
+    val columns = positions.map { column -> positions.map { row -> cellIndex(row, column) } }
+    val diagonalFromTopStart = positions.map { cellIndex(it, it) }
+    val diagonalFromTopEnd = positions.map { cellIndex(it, GRID_SIZE - 1 - it) }
+
+    val lines = rows + columns + listOf(diagonalFromTopStart, diagonalFromTopEnd)
+    return lines.firstNotNullOfOrNull { line -> lineOwner(board, line) }
 }
