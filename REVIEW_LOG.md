@@ -37,3 +37,10 @@ Why wrong: minSdk is 31, so the branch is always true; our colour schemes were d
 Found by: lecture 4 theme checklist - turn dynamic colour off for a branded app
 Fix: removed dynamicColor and the branch; the theme picks LightColorScheme or DarkColorScheme only
 Rule: No dynamic colour: colours come only from our schemes in ui/theme/Color.kt.
+
+## 3 · Preview showed a focus tint on the first cell (O.K.)
+Generated: CellPreview with three clickable cells and nothing to stop focus
+Why wrong: the preview gave the first cell keyboard focus, so it looked darker than the others and the preview seemed to show a colour bug (lecture 4: do not trust a preview, and every component needs a clean @ThemePreviews)
+Found by: looking at the Cell previews in Android Studio, including interactive mode
+Fix: Modifier.focusProperties { canFocus = false } on the cells in the previews only; the real Cell keeps its focus indication
+Rule: In previews of clickable components, add `Modifier.focusProperties { canFocus = false }` so the first cell does not show a focus tint. Never in the component itself.

@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 // X uses the tertiary role (red) and O uses the primary role (blue).
 
 // Light scheme
-val primaryLight = Color(0xFF415F91)
+val primaryLight = Color(0xFF1A73E8)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFD6E3FF)
 val onPrimaryContainerLight = Color(0xFF284777)
@@ -15,7 +15,7 @@ val secondaryLight = Color(0xFF565F71)
 val onSecondaryLight = Color(0xFFFFFFFF)
 val secondaryContainerLight = Color(0xFFDAE2F9)
 val onSecondaryContainerLight = Color(0xFF3E4759)
-val tertiaryLight = Color(0xFFAF2B2B)
+val tertiaryLight = Color(0xFFD32F2F)
 val onTertiaryLight = Color(0xFFFFFFFF)
 val tertiaryContainerLight = Color(0xFFFFDAD6)
 val onTertiaryContainerLight = Color(0xFF7A1A1A)

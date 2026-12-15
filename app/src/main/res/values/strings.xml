@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">TicTacToe</string>
+
+    <string name="player_x">X</string>
+    <string name="player_o">O</string>
+    <string name="turn">%1$s\'s turn</string>
+    <string name="result_win">%1$s wins</string>
+    <string name="result_draw">Draw</string>
+    <string name="play_again">Play again</string>
+
+    <!-- Read by TalkBack only, never shown on screen -->
+    <string name="cell_description">Row %1$d, column %2$d, %3$s</string>
+    <string name="cell_empty">empty</string>
 </resources>
