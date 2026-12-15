@@ -89,6 +89,8 @@ Ask. Don't guess.
 - No dynamic colour: colours come only from our schemes in ui/theme/Color.kt. (REVIEW_LOG 2)
 - In previews of clickable components, add `Modifier.focusProperties { canFocus = false }` so the first cell does not show a focus tint. Never in the component itself. (REVIEW_LOG 3)
 - When testing the app, open it the same way a real user would — through the launcher, Recents, or Android Studio Run. Don't repeatedly use adb shell am start to open the same Activity. Before testing state restoration, make sure there is only one active copy of the screen. (REVIEW_LOG 4)
+- Keep the Hebrew strings in both `values-he` and `values-iw` (same content, with a comment in each), and check Hebrew on the emulator, not only in previews. (REVIEW_LOG 5)
+- Text inside a size-constrained box (a cell, a button, a chip) must not keep a fixed line height from the theme: set `lineHeight = TextUnit.Unspecified`. Check 200% font on a small phone in landscape before calling a component done. (REVIEW_LOG 6)
 
 ---
 
